@@ -2,7 +2,7 @@
 
 **印准智能印刷比对系统（PrintParity）** 专注印前比对、印后检测与印刷质量核验。本项目为产品官方中文宣传主页（域名：[printparity.com](https://printparity.com)），采用暗夜精密光学科技风格，结合交互式局部比对仿真画布与五大算法引擎矩阵，精准展示产品的核心能力与部署形态。
 
-- **在线体验入口**：<http://103.40.14.99:61395/>
+- **在线体验入口**：<https://prepress.printparity.com/>
 - **GitHub 仓库**：<https://github.com/hanzhongyuan/Artwork_Comparison_System_homepage>
 
 ## 核心展示内容
