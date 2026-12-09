@@ -1,6 +1,6 @@
 /**
- * 印前智检 · compare_app 宣传主页交互逻辑
- * 1. 实时 Canvas 仿真对比面板（位移容差消噪 vs 传统逐像素噪点）
+ * 印准 · PrintParity 宣传主页交互逻辑
+ * 1. 实时 Canvas 仿真对比面板（印准智能消噪 vs 传统像素对比）
  * 2. 五大算法引擎 Tab 动态切换
  */
 
@@ -53,72 +53,71 @@
     ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
     ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
     ctx.lineWidth = 1.2;
-    ctx.fillRect(42, 42, 516, 316);
-    ctx.strokeRect(42, 42, 516, 316);
+    ctx.fillRect(36, 36, 528, 328);
+    ctx.strokeRect(36, 36, 528, 328);
 
-    // 模拟产品标题、成分说明、条码与专色角标轮廓
-    ctx.fillStyle = "rgba(226, 232, 240, 0.82)";
+    // 模拟产品标题、成分说明、条码与白色叠印区域
+    ctx.fillStyle = "rgba(226, 232, 240, 0.86)";
     ctx.font = "bold 20px sans-serif";
-    ctx.fillText("特级冷萃植物提取精华 · 净含量 250mL", 68, 92);
+    ctx.fillText("冷萃植物精粹 · 净含量 250mL", 62, 86);
 
-    ctx.fillStyle = "rgba(148, 163, 184, 0.72)";
-    ctx.font = "13px sans-serif";
-    ctx.fillText("配料表：纯净水、天然植物萃取液、维生素C、柠檬酸钠", 68, 134);
-    ctx.fillText("生产批号：LOT-20261207A    保质期：24 个月", 68, 162);
-    ctx.fillText("执行标准：GB/T 29602-2026  请置于阴凉干燥处保存", 68, 190);
+    ctx.fillStyle = "rgba(148, 163, 184, 0.78)";
+    ctx.font = "14px sans-serif";
+    ctx.fillText("配料表：纯净水、天然植物萃取液、维生素C", 62, 128);
+    ctx.fillText("生产批号：LOT-20261209   保质期：24个月", 62, 160);
+    ctx.fillText("执行标准：GB/T 29602-2026 请阴凉保存", 62, 192);
 
     // 模拟条码区块
-    ctx.fillStyle = "rgba(226, 232, 240, 0.85)";
+    ctx.fillStyle = "rgba(226, 232, 240, 0.88)";
     for (let i = 0; i < 28; i++) {
       const barW = i % 3 === 0 ? 4 : 2;
-      ctx.fillRect(68 + i * 7, 236, barW, 66);
+      ctx.fillRect(62 + i * 7, 236, barW, 68);
     }
     ctx.font = "12px monospace";
-    ctx.fillText("6 901234 567892", 72, 320);
+    ctx.fillText("6 901234 567892", 66, 322);
 
-    // 模拟右侧色块与白色叠印区域
+    // 模拟右侧专色底块与白色叠印区域
     ctx.fillStyle = "rgba(59, 130, 246, 0.35)";
-    ctx.fillRect(360, 224, 168, 94);
+    ctx.fillRect(356, 224, 178, 96);
     ctx.strokeStyle = "rgba(96, 165, 250, 0.65)";
-    ctx.strokeRect(360, 224, 168, 94);
-    ctx.fillStyle = "rgba(241, 245, 249, 0.85)";
+    ctx.strokeRect(356, 224, 178, 96);
+    ctx.fillStyle = "rgba(241, 245, 249, 0.9)";
     ctx.font = "bold 14px sans-serif";
-    ctx.fillText("OVERPRINT CHECK", 376, 276);
+    ctx.fillText("WHITE OVERPRINT", 374, 276);
 
-    // 若为传统逐像素模式：渲染大量虚边与抗锯齿伪噪点
+    // 若为传统像素对比：渲染大量转曲虚边与抗锯齿伪噪点
     if (currentMode === "raw") {
       ctx.fillStyle = "rgba(255, 77, 106, 0.45)";
       const noiseSeeds = [
-        [66, 76, 290, 22],
-        [66, 120, 340, 16],
-        [66, 148, 310, 16],
-        [66, 176, 330, 16],
-        [40, 40, 520, 4],
-        [40, 355, 520, 4],
-        [358, 222, 172, 98],
+        [58, 68, 286, 24],
+        [58, 114, 336, 18],
+        [58, 146, 320, 18],
+        [58, 178, 315, 18],
+        [34, 34, 532, 4],
+        [34, 361, 532, 4],
+        [354, 222, 182, 100],
       ];
       noiseSeeds.forEach(([x, y, rw, rh]) => {
         ctx.strokeStyle = "rgba(255, 77, 106, 0.72)";
         ctx.lineWidth = 1;
         ctx.strokeRect(x, y, rw, rh);
-        // 散落边缘噪点
         for (let sx = x; sx < x + rw; sx += 11) {
           ctx.fillRect(sx, y + (Math.sin(sx + animTick * 0.05) > 0 ? 0 : rh - 2), 3, 2);
         }
       });
     }
 
-    // 3 处真实核心差异高亮（两种模式下均存在，但容差模式下清晰干净）
-    const pulse = 0.65 + 0.35 * Math.sin(animTick * 0.08);
+    // 3 处真实高危差异高亮
+    const pulse = 0.68 + 0.32 * Math.sin(animTick * 0.08);
 
-    // 差异1：改字（红框）
-    drawDiffBox(ctx, 292, 146, 86, 24, `rgba(255, 77, 106, ${pulse})`, "改字 · 12→24");
+    // 差异1：保质期改字（红框）
+    drawDiffBox(ctx, 294, 142, 86, 26, `rgba(255, 77, 106, ${pulse})`, "改字 12→24");
 
-    // 差异2：白色叠印隐患（琥珀框）
-    drawDiffBox(ctx, 368, 254, 152, 34, `rgba(255, 176, 32, ${pulse})`, "白色叠印告警");
+    // 差异2：白色叠印漏印（琥珀框）
+    drawDiffBox(ctx, 366, 254, 158, 34, `rgba(255, 176, 32, ${pulse})`, "白色叠印漏印");
 
-    // 差异3：条码局部异常（青框）
-    drawDiffBox(ctx, 184, 232, 46, 74, `rgba(0, 229, 255, ${pulse})`, "条码核验");
+    // 差异3：条码断线异常（青框）
+    drawDiffBox(ctx, 180, 232, 48, 76, `rgba(0, 229, 255, ${pulse})`, "条码核验");
 
     animTick += 1;
     requestAnimationFrame(drawCompareCanvas);
@@ -127,13 +126,13 @@
   function drawDiffBox(ctx, x, y, w, h, color, label) {
     ctx.save();
     ctx.strokeStyle = color;
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 2;
     ctx.strokeRect(x, y, w, h);
 
-    ctx.fillStyle = "rgba(5, 8, 17, 0.85)";
-    ctx.fillRect(x, y - 18, label.length * 10 + 12, 16);
+    ctx.fillStyle = "rgba(5, 8, 17, 0.88)";
+    ctx.fillRect(x, y - 19, label.length * 10 + 14, 17);
     ctx.fillStyle = color;
-    ctx.font = "11px sans-serif";
+    ctx.font = "bold 11px sans-serif";
     ctx.fillText(label, x + 5, y - 6);
     ctx.restore();
   }
@@ -149,13 +148,13 @@
       currentMode = btn.dataset.mode;
 
       if (currentMode === "tolerant") {
-        hudStatus.textContent = "NOISE FILTER: ACTIVE";
-        hudCount.textContent = "真实差异: 3 处";
-        scannerTip.textContent = "已自动滤除转曲虚边噪点";
+        hudStatus.textContent = "虚边滤除: 已开启";
+        hudCount.textContent = "高危真差异: 3 处";
+        scannerTip.textContent = "已自动消解转曲虚边与微移位";
       } else {
-        hudStatus.textContent = "NOISE FILTER: OFF";
-        hudCount.textContent = "总计告警: 48+ 处（含虚边误报）";
-        scannerTip.textContent = "未开启位移容差，边缘抗锯齿导致满屏误报";
+        hudStatus.textContent = "虚边滤除: 未开启";
+        hudCount.textContent = "告警总数: 48+（含虚边误报）";
+        scannerTip.textContent = "传统像素对比：边缘毛刺满屏误报，极易掩盖真问题";
       }
     });
   });
@@ -169,22 +168,22 @@
   // =========================================================================
   const ENGINES = {
     pvgd: {
-      code: "engine/algorithms/pvgd/",
-      title: "物理分版比对 · 实验版",
-      tag: "v2.6.0 最新引擎",
+      code: "适用场景：精品礼盒 · 药包 · 多专色标签",
+      title: "物理分版比对（pvgd）",
+      tag: "v2.6.0 旗舰引擎",
       summary:
-        "面向高复杂度包装与多专色印刷工艺，深入 PDF 物理对象流与分块流式色彩校准，在百兆像素大图下保持低内存高精度检测。",
+        "面向高复杂度包装与多专色印刷工艺，深入 PDF 物理分版对象流与跨块流式色彩校准，在百兆像素大图下实现低内存高精度检测。",
       points: [
-        "<strong>白色叠印双稿必报：</strong>核实白字/白块压底墨导致漏印时高优告警",
-        "<strong>工艺专色流级剥离：</strong>自动识别刀版、折线、出血、白墨、光油等工艺层",
-        "<strong>跨块流式色彩校准：</strong>静默吸收跨 RIP 轻微渲染色差，保留真实局部改色",
-        "<strong>持续拓扑与 720 DPI 重绘：</strong>精准识别三句点与省略号互换等微标点差异"
+        "<strong>白色叠印双稿必报：</strong>哪怕两稿外观一致，只要白字压底墨会漏印即高优告警",
+        "<strong>工艺专色流级剥离：</strong>自动剥离刀版、折线、出血、白墨、光油等工艺层",
+        "<strong>跨块流式色彩校准：</strong>静默吸收跨 RIP 轻微渲染色偏，保留真实局部改色",
+        "<strong>720 DPI 原稿重绘：</strong>精准识别三句点 `...` 与单字符省略号 `…` 互换等微差异"
       ],
       cli: "python engine/pvgd_engine.py 原稿.pdf 比对稿.pdf --dpi 300 -o out"
     },
     classic: {
-      code: "engine/algorithms/classic/",
-      title: "经典比对（无大模型原版）",
+      code: "适用场景：日常接单 · 书刊画册 · 常规彩印",
+      title: "极速经典比对（classic）",
       tag: "工作台默认引擎",
       summary:
         "经数百组真实印前样张验证的稳定基线引擎，专注于高精度配准、位移容差消噪与差异定性，执行速度极快且零外部模型依赖。",
@@ -197,8 +196,8 @@
       cli: "python engine/tolerant_compare.py 原稿.pdf 转曲稿.pdf --dpi 600 -o out"
     },
     classic_ai: {
-      code: "engine/algorithms/classic_ai/",
-      title: "经典比对 + 大模型",
+      code: "适用场景：角标跨页移动 · 严苛防漏检审校",
+      title: "经典比对 + 大模型复核（classic_ai）",
       tag: "智能语义复核",
       summary:
         "在经典引擎基础上引入多模态大模型复核与远距小标识配对，有效抑制跨页角标移动误报并防漏检微小改动。",
@@ -211,8 +210,8 @@
       cli: "python engine/classic_ai_engine.py 原稿.pdf 比对稿.pdf --dpi 300 -o out"
     },
     paired: {
-      code: "engine/algorithms/paired/",
-      title: "双向结构比对 · 实验版",
+      code: "适用场景：精密表格 · 长线条 · 低反差标点",
+      title: "双向结构比对（paired）",
       tag: "结构守恒检测",
       summary:
         "从原稿与比对稿双向结构出发，重点防护局部配准引起的长直线拉弯变形，提升低反差标点与细笔画检出能力。",
@@ -225,8 +224,8 @@
       cli: "python engine/paired_engine.py 原稿.pdf 比对稿.pdf --dpi 300 -o out"
     },
     candidate: {
-      code: "engine/algorithms/candidate/",
-      title: "原稿复核比对 · 实验版",
+      code: "适用场景：复杂表格线 · 专色细笔画核对",
+      title: "原稿网格复核（candidate）",
       tag: "PDF 原生网格核验",
       summary:
         "直接结合原稿 PDF 底层取样网格与矢量特征，针对专色、细笔画及复杂表格排版变化进行深度复核。",

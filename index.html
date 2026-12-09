@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="印准（PrintParity）智能印刷比对系统：专注印前比对、印后检测与印刷质量核验，像素级精密比对消除抗锯齿虚边干扰，精准识别改字、缺漏、偏色、白色叠印与条码异常。" />
-  <title>印准 PrintParity — 印准智能印刷比对系统</title>
+  <meta name="description" content="印准（PrintParity）智能印刷比对系统：专注印前比对、印后检测与印刷质量核验。消除转曲虚边与拼版位移误报，精准捕获改字、漏印、白色叠印、条码与偏色异常。" />
+  <title>印准 PrintParity — 印前比对 · 印后检测 · 印刷质量核验</title>
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -31,18 +31,18 @@
       </a>
 
       <nav class="nav-links" aria-label="主导航">
-        <a href="#capabilities">核心能力</a>
+        <a href="#contrast">为什么选印准</a>
+        <a href="#capabilities">核心防线</a>
         <a href="#engines">五大引擎</a>
-        <a href="#modes">部署形态</a>
-        <a href="#specs">技术规格</a>
+        <a href="#modes">交付形态</a>
       </nav>
 
       <div class="nav-actions">
-        <span class="version-pill">v2.6.0</span>
+        <span class="version-pill hide-mobile">v2.6.0</span>
         <a href="https://prepress.printparity.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
           立刻体验
         </a>
-        <a href="https://github.com/hanzhongyuan/Artwork_Comparison_System_homepage" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+        <a href="https://github.com/hanzhongyuan/Artwork_Comparison_System_homepage" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm hide-mobile">
           GitHub
         </a>
       </div>
@@ -56,37 +56,37 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="pulse-dot"></span>
-            <span>印准智能印刷比对系统 · 印前比对 · 印后检测 · 印刷质量核验</span>
+            <span>印前防错印 · 印后验真章 · 印刷质量全链路核验</span>
           </div>
           <h1>
-            让每一处印刷差异<br />
-            <span class="text-gradient">精准显形，零误报干扰</span>
+            别让一处微小错漏<br />
+            <span class="text-gradient">毁掉整批上机大货</span>
           </h1>
           <p class="hero-desc">
-            面向印刷包装与品质管控的全链路智能核验平台。自动对齐拼版大张，以位移容差消解转曲与抗锯齿虚边，精准捕获改字、缺漏、偏色、细线掉版与条码异常。
+            传统像素对比满屏虚边噪点，人工肉眼核对百密一疏。<strong>印准（PrintParity）</strong>专为印刷包装打造：自动跨旋转/镜像定位拼版，消除转曲毛刺，精准揪出改字、掉版、白色叠印漏印与条码异常。
           </p>
 
           <div class="hero-cta">
-            <a href="https://prepress.printparity.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">立刻体验</a>
-            <a href="#engines" class="btn btn-outline">探索五大引擎</a>
+            <a href="https://prepress.printparity.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">立刻在线体验</a>
+            <a href="#contrast" class="btn btn-outline">对比传统软件</a>
           </div>
 
           <div class="hero-metrics">
             <div class="metric">
-              <strong>5 套</strong>
-              <span>独立隔离算法引擎</span>
+              <strong>零虚边误报</strong>
+              <span>亚像素位移容差消噪</span>
             </div>
             <div class="metric">
-              <strong>8 方向</strong>
-              <span>拼版旋转镜像自动定位</span>
+              <strong>8 向跨拼版</strong>
+              <span>旋转镜像缩放全自动定位</span>
             </div>
             <div class="metric">
               <strong>4800 DPI</strong>
-              <span>最高采样与原 PDF 复核</span>
+              <span>低分疑点自动回源重绘</span>
             </div>
             <div class="metric">
-              <strong>100%</strong>
-              <span>多团队数据与队列隔离</span>
+              <strong>5 大引擎</strong>
+              <span>物理分版到 AI 语义复核</span>
             </div>
           </div>
         </div>
@@ -98,13 +98,13 @@
               <div class="window-dots">
                 <span></span><span></span><span></span>
               </div>
-              <span class="scanner-title">PrintParity 局部精密比对引擎 · 实时仿真</span>
+              <span class="scanner-title">PrintParity 印前质检仿真 · 包装盒局部</span>
               <div class="mode-switch" role="tablist" aria-label="比对模式切换">
                 <button type="button" class="mode-btn is-active" data-mode="tolerant" role="tab" aria-selected="true">
-                  位移容差消噪
+                  印准智能消噪
                 </button>
                 <button type="button" class="mode-btn" data-mode="raw" role="tab" aria-selected="false">
-                  传统逐像素
+                  传统像素对比
                 </button>
               </div>
             </div>
@@ -112,39 +112,100 @@
             <div class="scanner-stage" id="scanner-stage">
               <canvas id="compare-canvas" width="600" height="400" aria-label="印前稿件比对仿真画布"></canvas>
               <div class="scan-beam" aria-hidden="true"></div>
-              <div class="hud-corner hud-tl">SCALE 1:1 · 1200 DPI</div>
-              <div class="hud-corner hud-tr" id="hud-status">NOISE FILTER: ACTIVE</div>
-              <div class="hud-corner hud-bl">ΔE &amp; TOPOLOGY CHECK</div>
-              <div class="hud-corner hud-br" id="hud-count">真实差异: 3 处</div>
+              <div class="hud-corner hud-tl">1200 DPI · 1:1 核验</div>
+              <div class="hud-corner hud-tr" id="hud-status">虚边滤除: 已开启</div>
+              <div class="hud-corner hud-bl">OVERPRINT &amp; BARCODE</div>
+              <div class="hud-corner hud-br" id="hud-count">高危真差异: 3 处</div>
             </div>
 
             <div class="scanner-footer">
               <div class="legend-item">
                 <i class="dot dot-red"></i>
-                <span>改字 / 缺漏</span>
+                <span>批号/文字改动</span>
               </div>
               <div class="legend-item">
                 <i class="dot dot-amber"></i>
-                <span>白色叠印 / 偏色</span>
+                <span>白色叠印漏印</span>
               </div>
               <div class="legend-item">
                 <i class="dot dot-cyan"></i>
-                <span>条码 / 细线复核</span>
+                <span>条码/细线异常</span>
               </div>
-              <span class="scanner-tip" id="scanner-tip">已自动滤除转曲虚边噪点</span>
+              <span class="scanner-tip" id="scanner-tip">已自动消解转曲虚边与微移位</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 核心能力 -->
+    <!-- 痛点对照：为什么选择印准 -->
+    <section class="section section-alt" id="contrast">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">WHY PRINTPARITY</span>
+          <h2>告别「满屏红点」与「肉眼盲区」</h2>
+          <p>普通看图叠图只认死像素，印准懂印刷工艺、懂转曲栅格化、更懂拼版排法。</p>
+        </div>
+
+        <div class="vs-grid">
+          <article class="vs-card">
+            <div class="vs-badge">痛点 01 · 转曲与 RIP 虚边</div>
+            <div class="vs-row vs-old">
+              <span class="vs-label">传统对比</span>
+              <p>文字一转曲、RIP 一重新栅格化，边缘抗锯齿差 1 像素就满屏报红，真假差异混在一起。</p>
+            </div>
+            <div class="vs-row vs-new">
+              <span class="vs-label">印准方案</span>
+              <p>位移容差匹配 + 跨块流式色彩校准，自动吸收正常虚边与轻微渲染色偏，只报实质改动。</p>
+            </div>
+          </article>
+
+          <article class="vs-card">
+            <div class="vs-badge">痛点 02 · 大张拼版与异向混排</div>
+            <div class="vs-row vs-old">
+              <span class="vs-label">传统对比</span>
+              <p>印厂拼版旋转 90°/180°、正反镜像或缩放排布，整页比对完全错位，只能退回人工肉眼盯。</p>
+            </div>
+            <div class="vs-row vs-new">
+              <span class="vs-label">印准方案</span>
+              <p>一边按住 Shift 框选局部，另一侧自动跨 8 方向与缩放搜遍全版副本，一键批量比对所有候选区。</p>
+            </div>
+          </article>
+
+          <article class="vs-card">
+            <div class="vs-badge">痛点 03 · 白色叠印与微标点陷阱</div>
+            <div class="vs-row vs-old">
+              <span class="vs-label">传统对比</span>
+              <p>白字误设叠印压底色直接印消失、三句点变省略号、细笔画掉版，肉眼和普通对比极易漏检。</p>
+            </div>
+            <div class="vs-row vs-new">
+              <span class="vs-label">印准方案</span>
+              <p>物理分版引擎直击 PDF 底层流：白色叠印双稿必报、刀版/光油工艺剥离、720 DPI 回源重绘精测。</p>
+            </div>
+          </article>
+
+          <article class="vs-card">
+            <div class="vs-badge">痛点 04 · 审校签核与追责留痕</div>
+            <div class="vs-row vs-old">
+              <span class="vs-label">传统对比</span>
+              <p>微信截图圈红框、口头确认没问题，出事后查不到谁审核、何时放行、原图依据在哪里。</p>
+            </div>
+            <div class="vs-row vs-new">
+              <span class="vs-label">印准方案</span>
+              <p>并排/差异/叠加/闪烁四维核验，逐处「通过/退回」写备注，一键导出服务端 PDF 报告与离线审核包。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四大核心防线 -->
     <section class="section" id="capabilities">
       <div class="container">
         <div class="section-head">
           <span class="section-tag">CORE CAPABILITIES</span>
-          <h2>直击印刷质量核验四大痛点</h2>
-          <p>覆盖印前比对与印后检测全流程，每一项能力均面向真实上机与拼版场景打磨。</p>
+          <h2>印前到印后，四重精密质检防线</h2>
+          <p>覆盖接单转曲、拼版上机、成品扫图复核全环节，让质检既快又稳。</p>
         </div>
 
         <div class="cap-grid">
@@ -155,8 +216,8 @@
                 <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"/>
               </svg>
             </div>
-            <h3>位移容差 · 告别虚边</h3>
-            <p>自动对齐微移位与亚像素偏差，滤除转曲、RIP 栅格化及抗锯齿产生的毛刺噪点，只保留实质改动。</p>
+            <h3>异物/移位精算复核</h3>
+            <p>局部整体挪位后自动按 1:1 原始像素重对齐复核；远距孤立小图标跨页移动也能精准配对不误报。</p>
           </article>
 
           <article class="cap-card">
@@ -167,8 +228,8 @@
                 <path d="M13 7h4a2 2 0 0 1 2 2v2M11 17H7a2 2 0 0 1-2-2v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
               </svg>
             </div>
-            <h3>拼版大张 · 8 向定位</h3>
-            <p>在原稿一侧框选局部，另一侧自动跨旋转、镜像、缩放检索多副本候选，支持一键批量比对全部候选区。</p>
+            <h3>工艺专色智能剥离</h3>
+            <p>自动识别刀版线、折线、出血线、白墨与光油等工艺层，共轴周期虚线自动归并，不干扰图文判断。</p>
           </article>
 
           <article class="cap-card">
@@ -178,8 +239,8 @@
                 <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="currentColor" stroke-width="1.6"/>
               </svg>
             </div>
-            <h3>物理分版 · 深度预检</h3>
-            <p>识别白色叠印漏印隐患、工艺专色流级剥离、细笔画中心脊线掉版、微标点重绘精测及条码 1:1 核验。</p>
+            <h3>条码与细笔画守恒</h3>
+            <p>1:1 补扫解码核验条码内容与条宽膨胀，结合中心脊线掉版检测与持续拓扑分析，小字断笔无所遁形。</p>
           </article>
 
           <article class="cap-card">
@@ -189,8 +250,8 @@
                 <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
               </svg>
             </div>
-            <h3>四维看图 · 闭环交付</h3>
-            <p>并排、差异、叠加、局部闪烁四模式在线审核，逐处通过/退回并留痕，支持导出 PDF 报告与离线审核包。</p>
+            <h3>多团队隔离与公平队列</h3>
+            <p>支持超大图分片断点续传，独立后台进程公平排队，不同客户与团队数据完全隔离，操作全日志可查。</p>
           </article>
         </div>
       </div>
@@ -200,59 +261,59 @@
     <section class="section section-alt" id="engines">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">ALGORITHM MATRIX</span>
-          <h2>五套独立算法引擎，按需热切换</h2>
-          <p>各引擎独立维护配准、检测与归组链路，支持同一选区跨算法复核，互不干扰。</p>
+          <span class="section-tag">FIVE SPECIALIST ENGINES</span>
+          <h2>五套专业引擎，对症处理不同印件</h2>
+          <p>同一选区可随时切换不同引擎复核，历史审核记录完整保留，互不干扰。</p>
         </div>
 
         <div class="engine-layout">
           <div class="engine-tabs" role="tablist" aria-label="比对算法引擎列表">
             <button type="button" class="engine-tab is-active" data-engine="pvgd" role="tab" aria-selected="true">
-              <span class="engine-badge">v2.6.0 NEW</span>
-              <strong>物理分版比对 · pvgd</strong>
-              <span>专色剥离 · 白色叠印 · 拓扑精测</span>
+              <span class="engine-badge">v2.6.0 旗舰</span>
+              <strong>物理分版深检 · pvgd</strong>
+              <span>专治多专色包装、白色叠印与微标点</span>
             </button>
             <button type="button" class="engine-tab" data-engine="classic" role="tab" aria-selected="false">
-              <span class="engine-badge">DEFAULT</span>
-              <strong>经典比对 · classic</strong>
-              <span>稳定基线 · 位移容差逐像素</span>
+              <span class="engine-badge">日常默认</span>
+              <strong>极速经典比对 · classic</strong>
+              <span>接单高频首选，快准稳滤除转曲虚边</span>
             </button>
             <button type="button" class="engine-tab" data-engine="classic_ai" role="tab" aria-selected="false">
-              <span class="engine-badge">AI ENHANCED</span>
-              <strong>经典比对 + 大模型 · classic_ai</strong>
-              <span>远距小标配对 · 多模态二次抽检</span>
+              <span class="engine-badge">AI 加持</span>
+              <strong>经典 + 大模型复核 · classic_ai</strong>
+              <span>远距角标配对，多模态二次抽检防漏</span>
             </button>
             <button type="button" class="engine-tab" data-engine="paired" role="tab" aria-selected="false">
-              <span class="engine-badge">EXPERIMENTAL</span>
+              <span class="engine-badge">结构守恒</span>
               <strong>双向结构比对 · paired</strong>
-              <span>原位笔画 · 长直线与虚线归并</span>
+              <span>守护精密表格、长直线与虚线不拉弯</span>
             </button>
             <button type="button" class="engine-tab" data-engine="candidate" role="tab" aria-selected="false">
-              <span class="engine-badge">EXPERIMENTAL</span>
-              <strong>原稿复核比对 · candidate</strong>
-              <span>PDF 取样网格 · 专色与表格核对</span>
+              <span class="engine-badge">回源核验</span>
+              <strong>原稿网格复核 · candidate</strong>
+              <span>直读 PDF 取样网格，专色细笔画核对</span>
             </button>
           </div>
 
           <div class="engine-panel" id="engine-panel" aria-live="polite">
             <div class="engine-panel-top">
               <div>
-                <span class="engine-code" id="engine-code">engine/algorithms/pvgd/</span>
-                <h3 id="engine-title">物理分版比对 · 实验版</h3>
+                <span class="engine-code" id="engine-code">适用场景：精品礼盒 · 药包 · 多专色标签</span>
+                <h3 id="engine-title">物理分版比对（pvgd）</h3>
               </div>
-              <span class="engine-tag" id="engine-tag">v2.6.0 最新引擎</span>
+              <span class="engine-tag" id="engine-tag">v2.6.0 旗舰引擎</span>
             </div>
             <p class="engine-summary" id="engine-summary">
-              面向高复杂度包装与多专色印刷工艺，深入 PDF 物理对象流与分块流式色彩校准，在百兆像素大图下保持低内存高精度检测。
+              面向高复杂度包装与多专色印刷工艺，深入 PDF 物理分版对象流与跨块流式色彩校准，在百兆像素大图下实现低内存高精度检测。
             </p>
             <ul class="engine-points" id="engine-points">
-              <li><strong>白色叠印双稿必报：</strong>核实白字/白块压底墨导致漏印时高优告警</li>
-              <li><strong>工艺专色流级剥离：</strong>自动识别刀版、折线、出血、白墨、光油等工艺层</li>
-              <li><strong>跨块流式色彩校准：</strong>静默吸收跨 RIP 轻微渲染色差，保留真实局改色</li>
-              <li><strong>持续拓扑与 720 DPI 重绘：</strong>精准识别三句点与省略号互换等微标点差异</li>
+              <li><strong>白色叠印双稿必报：</strong>哪怕两稿外观一致，只要白字压底墨会漏印即高优告警</li>
+              <li><strong>工艺专色流级剥离：</strong>自动剥离刀版、折线、出血、白墨、光油等工艺层</li>
+              <li><strong>跨块流式色彩校准：</strong>静默吸收跨 RIP 轻微渲染色偏，保留真实局部改色</li>
+              <li><strong>720 DPI 原稿重绘：</strong>精准识别三句点 `...` 与单字符省略号 `…` 互换等微差异</li>
             </ul>
             <div class="engine-cmd">
-              <code>$ <span id="engine-cli">python engine/pvgd_engine.py 原稿.pdf 比对稿.pdf --dpi 300 -o out</span></code>
+              <code>CLI：$ <span id="engine-cli">python engine/pvgd_engine.py 原稿.pdf 比对稿.pdf --dpi 300 -o out</span></code>
             </div>
           </div>
         </div>
@@ -265,76 +326,73 @@
         <div class="section-head">
           <span class="section-tag">DEPLOYMENT MODES</span>
           <h2>一套内核，三种交付形态</h2>
-          <p>无论是多人协作的印企团队、离线涉密工位，还是自动化流水线，均可开箱即用。</p>
+          <p>无论是多人在线协同的印企团队、涉密离线工位，还是自动化产线，均可直接落地。</p>
         </div>
 
         <div class="modes-grid">
           <article class="mode-card">
             <div class="mode-head">
               <span class="mode-label">TEAM WEB</span>
-              <h3>团队网站版</h3>
+              <h3>团队协作网站版</h3>
             </div>
-            <p class="mode-desc">公网或内网部署，Flask + 独立后台 Worker 公平排队，适合多部门协同审校。</p>
+            <p class="mode-desc">公网或内网部署，多团队文件库与记录完全隔开，适合印企审校部门协同作业。</p>
             <ul>
-              <li>团队文件库、比对与审核记录完全隔离</li>
-              <li>大文件分片上传与断点续传</li>
-              <li>团队配额管理、次卡计费与操作日志审计</li>
+              <li>分片断点续传，百兆拼版 PDF 换页续传不中断</li>
+              <li>操作员 / 审核员 / 负责人四级权限与日志审计</li>
+              <li>次卡配额管理，失败或取消任务自动退还次数</li>
             </ul>
           </article>
 
           <article class="mode-card mode-card-highlight">
             <div class="mode-head">
               <span class="mode-label">DESKTOP LOCAL</span>
-              <h3>本机免装版</h3>
+              <h3>本机免装离线版</h3>
             </div>
-            <p class="mode-desc">单文件本地工作台，双击即启浏览器界面，数据不出本机，专为超大拼版局部比对优化。</p>
+            <p class="mode-desc">单机本地网页工作台，双击即可使用，文件零上传、断网可用，严守客户原件机密。</p>
             <ul>
-              <li>直接传递原始像素，免 PNG 编解码耗时</li>
-              <li>8 向粗定位 + 半分辨率加速与缓存复用</li>
-              <li>断网可用，满足严苛客户原件保密要求</li>
+              <li>原始像素直传常驻引擎，免去编解码等待</li>
+              <li>8 向粗定位与半分辨率加速，超大拼版秒级响应</li>
+              <li>同页改框实时取消过期请求，交互顺滑流畅</li>
             </ul>
           </article>
 
           <article class="mode-card">
             <div class="mode-head">
               <span class="mode-label">CLI PIPELINE</span>
-              <h3>命令行引擎</h3>
+              <h3>命令行集成引擎</h3>
             </div>
-            <p class="mode-desc">无头运行、参数完备，轻松接入现有 ERP / 印前工作流，支持多页整份自动化比对。</p>
+            <p class="mode-desc">无头运行、参数完备，轻松对接印企 ERP / 印前流程，支持多页整份批量自动核验。</p>
             <ul>
-              <li>支持指定页码范围与成品框（TrimBox）裁剪</li>
-              <li>自动生成独立离线 HTML 审核包与汇总总览</li>
-              <li>支持归档严格重放，确保历史结果可追溯</li>
+              <li>支持指定页码范围与成品框（TrimBox）自动裁剪</li>
+              <li>批量生成可独立交付客户的离线 HTML 审核包</li>
+              <li>完整保留算法与参数指纹，支持历史任务严格重放</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 技术规格栏 -->
+    <!-- 底部体验转化与工程规格 -->
     <section class="section section-alt" id="specs">
       <div class="container">
         <div class="specs-box">
           <div class="specs-header">
-            <h2>工程规格一览</h2>
-            <span class="specs-ver">Release v2.6.0</span>
+            <div>
+              <h2>工程规格与格式支持</h2>
+              <p class="specs-sub">支持 PDF / AI（PDF 兼容）/ PNG / JPG / TIFF · 200–4800 DPI 精密采样</p>
+            </div>
+            <a href="https://prepress.printparity.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              立刻体验印准
+            </a>
           </div>
           <div class="specs-grid">
             <div class="spec-item">
-              <span class="spec-k">支持格式</span>
-              <span class="spec-v">PDF / AI（PDF 兼容）/ PNG / JPG / TIFF</span>
+              <span class="spec-k">渲染与中文字体</span>
+              <span class="spec-v">PDFium 高精度渲染 · 嵌入式 Noto 中文字体，杜绝缺字乱码</span>
             </div>
             <div class="spec-item">
-              <span class="spec-k">渲染与字体</span>
-              <span class="spec-v">PDFium 高精度渲染 · 嵌入式 Noto 中文字体</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-k">分辨率范围</span>
-              <span class="spec-v">200 – 4800 DPI（支持局部低分自动回源高精度复核）</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-k">报告导出</span>
-              <span class="spec-v">服务端排版 PDF 报告 · CSV 清单 · 离线 HTML 审核包</span>
+              <span class="spec-k">报告与交付物</span>
+              <span class="spec-v">服务端排版 PDF 报告 · CSV 差异清单 · 离线 HTML 审核包</span>
             </div>
           </div>
         </div>
@@ -350,7 +408,7 @@
       </div>
       <div class="footer-links">
         <a href="https://prepress.printparity.com/" target="_blank" rel="noopener noreferrer">在线体验</a>
-        <a href="https://github.com/hanzhongyuan/Artwork_Comparison_System_homepage" target="_blank" rel="noopener noreferrer">GitHub 主页仓库</a>
+        <a href="https://github.com/hanzhongyuan/Artwork_Comparison_System_homepage" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span>© 2026 PrintParity</span>
       </div>
     </div>
