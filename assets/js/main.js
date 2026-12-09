@@ -1,140 +1,73 @@
 /**
- * 印准 · PrintParity 宣传主页交互逻辑
- * 1. 实时 Canvas 仿真对比面板（印准智能消噪 vs 传统像素对比）
- * 2. 五大算法引擎 Tab 动态切换
+ * 印准 · PrintParity 宣传主页交互逻辑 (v1.1.0)
+ * 1. 可拖拽左右分屏对比画布（左侧：传统像素对比满屏噪点；右侧：印准智能消噪锁定真隐患）
+ * 2. 滚动渐入动效（IntersectionObserver）
+ * 3. 五大算法引擎 Tab 切换
  */
 
 (function () {
   "use strict";
 
   // =========================================================================
-  // 1. 仿真比对画布
+  // 1. 可拖拽左右分屏对比画布
   // =========================================================================
+  const stage = document.getElementById("scanner-stage");
   const canvas = document.getElementById("compare-canvas");
-  const hudStatus = document.getElementById("hud-status");
-  const hudCount = document.getElementById("hud-count");
-  const scannerTip = document.getElementById("scanner-tip");
+  const splitLine = document.getElementById("split-line");
   const modeButtons = document.querySelectorAll(".mode-btn");
 
-  let currentMode = "tolerant"; // 'tolerant' | 'raw'
+  let splitRatio = 0.52; // 0 ~ 1
+  let isDragging = false;
   let animTick = 0;
 
-  /**
-   * 绘制高精度印前局部比对仿真画面
-   */
-  function drawCompareCanvas() {
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const w = canvas.width;
-    const h = canvas.height;
-
-    ctx.clearRect(0, 0, w, h);
-
-    // 深色背景与精密标尺网格
-    ctx.fillStyle = "#060b16";
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.strokeStyle = "rgba(0, 229, 255, 0.07)";
-    ctx.lineWidth = 1;
-    for (let x = 0; x <= w; x += 30) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-      ctx.stroke();
+  function setSplit(ratio) {
+    splitRatio = Math.max(0.05, Math.min(0.95, ratio));
+    if (splitLine) {
+      splitLine.style.left = `${(splitRatio * 100).toFixed(2)}%`;
     }
-    for (let y = 0; y <= h; y += 30) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
-    }
-
-    // 模拟包装盒局部稿件底版
-    ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
-    ctx.lineWidth = 1.2;
-    ctx.fillRect(36, 36, 528, 328);
-    ctx.strokeRect(36, 36, 528, 328);
-
-    // 模拟产品标题、成分说明、条码与白色叠印区域
-    ctx.fillStyle = "rgba(226, 232, 240, 0.86)";
-    ctx.font = "bold 20px sans-serif";
-    ctx.fillText("冷萃植物精粹 · 净含量 250mL", 62, 86);
-
-    ctx.fillStyle = "rgba(148, 163, 184, 0.78)";
-    ctx.font = "14px sans-serif";
-    ctx.fillText("配料表：纯净水、天然植物萃取液、维生素C", 62, 128);
-    ctx.fillText("生产批号：LOT-20261209   保质期：24个月", 62, 160);
-    ctx.fillText("执行标准：GB/T 29602-2026 请阴凉保存", 62, 192);
-
-    // 模拟条码区块
-    ctx.fillStyle = "rgba(226, 232, 240, 0.88)";
-    for (let i = 0; i < 28; i++) {
-      const barW = i % 3 === 0 ? 4 : 2;
-      ctx.fillRect(62 + i * 7, 236, barW, 68);
-    }
-    ctx.font = "12px monospace";
-    ctx.fillText("6 901234 567892", 66, 322);
-
-    // 模拟右侧专色底块与白色叠印区域
-    ctx.fillStyle = "rgba(59, 130, 246, 0.35)";
-    ctx.fillRect(356, 224, 178, 96);
-    ctx.strokeStyle = "rgba(96, 165, 250, 0.65)";
-    ctx.strokeRect(356, 224, 178, 96);
-    ctx.fillStyle = "rgba(241, 245, 249, 0.9)";
-    ctx.font = "bold 14px sans-serif";
-    ctx.fillText("WHITE OVERPRINT", 374, 276);
-
-    // 若为传统像素对比：渲染大量转曲虚边与抗锯齿伪噪点
-    if (currentMode === "raw") {
-      ctx.fillStyle = "rgba(255, 77, 106, 0.45)";
-      const noiseSeeds = [
-        [58, 68, 286, 24],
-        [58, 114, 336, 18],
-        [58, 146, 320, 18],
-        [58, 178, 315, 18],
-        [34, 34, 532, 4],
-        [34, 361, 532, 4],
-        [354, 222, 182, 100],
-      ];
-      noiseSeeds.forEach(([x, y, rw, rh]) => {
-        ctx.strokeStyle = "rgba(255, 77, 106, 0.72)";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(x, y, rw, rh);
-        for (let sx = x; sx < x + rw; sx += 11) {
-          ctx.fillRect(sx, y + (Math.sin(sx + animTick * 0.05) > 0 ? 0 : rh - 2), 3, 2);
-        }
-      });
-    }
-
-    // 3 处真实高危差异高亮
-    const pulse = 0.68 + 0.32 * Math.sin(animTick * 0.08);
-
-    // 差异1：保质期改字（红框）
-    drawDiffBox(ctx, 294, 142, 86, 26, `rgba(255, 77, 106, ${pulse})`, "改字 12→24");
-
-    // 差异2：白色叠印漏印（琥珀框）
-    drawDiffBox(ctx, 366, 254, 158, 34, `rgba(255, 176, 32, ${pulse})`, "白色叠印漏印");
-
-    // 差异3：条码断线异常（青框）
-    drawDiffBox(ctx, 180, 232, 48, 76, `rgba(0, 229, 255, ${pulse})`, "条码核验");
-
-    animTick += 1;
-    requestAnimationFrame(drawCompareCanvas);
   }
 
-  function drawDiffBox(ctx, x, y, w, h, color, label) {
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(x, y, w, h);
+  function updateSplitFromClientX(clientX) {
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    setSplit((clientX - rect.left) / rect.width);
+  }
 
-    ctx.fillStyle = "rgba(5, 8, 17, 0.88)";
-    ctx.fillRect(x, y - 19, label.length * 10 + 14, 17);
-    ctx.fillStyle = color;
-    ctx.font = "bold 11px sans-serif";
-    ctx.fillText(label, x + 5, y - 6);
-    ctx.restore();
+  if (stage) {
+    stage.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      updateSplitFromClientX(e.clientX);
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (isDragging) updateSplitFromClientX(e.clientX);
+    });
+    window.addEventListener("mouseup", () => {
+      isDragging = false;
+    });
+
+    stage.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length > 0) {
+          isDragging = true;
+          updateSplitFromClientX(e.touches[0].clientX);
+        }
+      },
+      { passive: true }
+    );
+    stage.addEventListener(
+      "touchmove",
+      (e) => {
+        if (isDragging && e.touches.length > 0) {
+          updateSplitFromClientX(e.touches[0].clientX);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("touchend", () => {
+      isDragging = false;
+    });
   }
 
   modeButtons.forEach((btn) => {
@@ -145,26 +78,170 @@
       });
       btn.classList.add("is-active");
       btn.setAttribute("aria-selected", "true");
-      currentMode = btn.dataset.mode;
-
-      if (currentMode === "tolerant") {
-        hudStatus.textContent = "虚边滤除: 已开启";
-        hudCount.textContent = "高危真差异: 3 处";
-        scannerTip.textContent = "已自动消解转曲虚边与微移位";
-      } else {
-        hudStatus.textContent = "虚边滤除: 未开启";
-        hudCount.textContent = "告警总数: 48+（含虚边误报）";
-        scannerTip.textContent = "传统像素对比：边缘毛刺满屏误报，极易掩盖真问题";
-      }
+      const target = parseFloat(btn.dataset.split || "0.52");
+      setSplit(target);
     });
   });
 
+  /**
+   * 绘制底层包装盒稿件
+   */
+  function drawBaseArtwork(ctx, w, h) {
+    ctx.fillStyle = "#060b16";
+    ctx.fillRect(0, 0, w, h);
+
+    // 精密网格
+    ctx.strokeStyle = "rgba(0, 229, 255, 0.065)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= w; x += 32) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = 0; y <= h; y += 32) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    // 稿件外框
+    ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(36, 44, 568, 336);
+    ctx.strokeRect(36, 44, 568, 336);
+
+    // 标题与正文
+    ctx.fillStyle = "rgba(241, 245, 249, 0.9)";
+    ctx.font = "bold 21px sans-serif";
+    ctx.fillText("冷萃植物精粹精华 · 净含量 250mL", 64, 96);
+
+    ctx.fillStyle = "rgba(148, 163, 184, 0.84)";
+    ctx.font = "14px sans-serif";
+    ctx.fillText("配料表：纯净水、植物萃取液、维生素C、柠檬酸钠", 64, 140);
+    ctx.fillText("生产批号：LOT-20261209     保质期：24 个月", 64, 174);
+    ctx.fillText("执行标准：GB/T 29602-2026   请置于阴凉干燥处", 64, 208);
+
+    // 条码
+    ctx.fillStyle = "rgba(226, 232, 240, 0.9)";
+    for (let i = 0; i < 30; i++) {
+      const barW = i % 3 === 0 ? 4 : 2;
+      ctx.fillRect(64 + i * 7, 252, barW, 68);
+    }
+    ctx.font = "12px monospace";
+    ctx.fillText("6 901234 567892", 68, 338);
+
+    // 专色底块与白色叠印区域
+    ctx.fillStyle = "rgba(59, 130, 246, 0.36)";
+    ctx.fillRect(376, 240, 196, 102);
+    ctx.strokeStyle = "rgba(96, 165, 250, 0.65)";
+    ctx.strokeRect(376, 240, 196, 102);
+    ctx.fillStyle = "rgba(248, 250, 252, 0.92)";
+    ctx.font = "bold 14px sans-serif";
+    ctx.fillText("WHITE OVERPRINT", 402, 296);
+  }
+
+  function drawDiffBox(ctx, x, y, w, h, color, label) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, w, h);
+
+    const tagW = label.length * 10 + 16;
+    ctx.fillStyle = "rgba(4, 7, 16, 0.9)";
+    ctx.fillRect(x, y - 20, tagW, 18);
+    ctx.fillStyle = color;
+    ctx.font = "bold 11px sans-serif";
+    ctx.fillText(label, x + 6, y - 7);
+    ctx.restore();
+  }
+
+  function renderFrame() {
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    const splitX = Math.round(w * splitRatio);
+    const pulse = 0.68 + 0.32 * Math.sin(animTick * 0.08);
+
+    ctx.clearRect(0, 0, w, h);
+
+    // 左侧区域：传统像素对比（满屏转曲虚边红噪点）
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, splitX, h);
+    ctx.clip();
+
+    drawBaseArtwork(ctx, w, h);
+
+    ctx.fillStyle = "rgba(255, 77, 106, 0.45)";
+    const noiseBoxes = [
+      [60, 76, 338, 28],
+      [60, 124, 386, 20],
+      [60, 158, 368, 20],
+      [60, 192, 355, 20],
+      [34, 42, 572, 4],
+      [34, 378, 572, 4],
+      [62, 248, 212, 92],
+      [374, 238, 200, 106],
+    ];
+    noiseBoxes.forEach(([bx, by, bw, bh]) => {
+      ctx.strokeStyle = "rgba(255, 77, 106, 0.72)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx, by, bw, bh);
+      for (let sx = bx; sx < bx + bw; sx += 10) {
+        ctx.fillRect(sx, by + (Math.sin(sx + animTick * 0.06) > 0 ? 0 : bh - 2), 3, 2);
+      }
+    });
+    ctx.restore();
+
+    // 右侧区域：印准智能消噪（干干净净，只锁定 3 处高危真隐患）
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(splitX, 0, w - splitX, h);
+    ctx.clip();
+
+    drawBaseArtwork(ctx, w, h);
+
+    drawDiffBox(ctx, 314, 155, 92, 28, `rgba(255, 77, 106, ${pulse})`, "改字 12→24");
+    drawDiffBox(ctx, 392, 272, 166, 36, `rgba(255, 176, 32, ${pulse})`, "白色叠印漏印");
+    drawDiffBox(ctx, 188, 248, 48, 76, `rgba(0, 229, 255, ${pulse})`, "条码断线");
+    ctx.restore();
+
+    animTick += 1;
+    requestAnimationFrame(renderFrame);
+  }
+
   if (canvas) {
-    requestAnimationFrame(drawCompareCanvas);
+    setSplit(0.52);
+    requestAnimationFrame(renderFrame);
   }
 
   // =========================================================================
-  // 2. 五大算法引擎 Tab 切换
+  // 2. 滚动渐入动效
+  // =========================================================================
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && reveals.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  // =========================================================================
+  // 3. 五大算法引擎 Tab 切换
   // =========================================================================
   const ENGINES = {
     pvgd: {
