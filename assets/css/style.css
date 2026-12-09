@@ -1256,8 +1256,9 @@ body {
     padding: 9px 10px;
   }
   .engine-tab {
-    min-width: auto;
-    padding: 10px 14px;
+    min-width: max-content;
+    white-space: nowrap;
+    padding: 10px 16px;
   }
   .engine-tab span:last-child {
     display: none;
